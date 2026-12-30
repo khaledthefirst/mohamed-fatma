@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سجل تهاني زفاف محمد &amp; فاطمة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #FAF8F5;
+      color: #3A3532;
+    }
+    .font-serif-ar {
+      font-family: 'Amiri', serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid #EAE3D9;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #C5A880 0%, #A68A64 100%);
+    }
+    .fade-in {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header / Hero -->
+  <header class="relative overflow-hidden bg-[#F4EFEA] border-b border-[#E5DDD3] py-14 px-4 text-center">
+    <div class="max-w-3xl mx-auto relative z-10">
+      <p class="text-sm tracking-[0.2em] text-[#8C7A6B] mb-3 font-semibold">دعوة مشاركة فرحة</p>
+      <h1 class="font-serif-ar text-5xl md:text-6xl font-bold text-[#2F2A26] mb-3">
+        محمد <span class="text-[#C5A880]">&amp;</span> فاطمة
+      </h1>
+      <p class="text-lg text-[#6E6259] mb-8">٢٧ يناير ٢٠٢٧</p>
+
+      <!-- Countdown Timer -->
+      <div class="inline-grid grid-cols-4 gap-3 sm:gap-5 bg-white/80 backdrop-blur-sm border border-[#E5DDD3] rounded-2xl px-6 py-4 shadow-sm">
+        <div class="flex flex-col items-center min-w-[56px]">
+          <span id="days" class="text-2xl sm:text-3xl font-bold text-[#A68A64]">00</span>
+          <span class="text-xs text-[#7C7168] mt-1">يوم</span>
+        </div>
+        <div class="flex flex-col items-center min-w-[56px]">
+          <span id="hours" class="text-2xl sm:text-3xl font-bold text-[#A68A64]">00</span>
+          <span class="text-xs text-[#7C7168] mt-1">ساعة</span>
+        </div>
+        <div class="flex flex-col items-center min-w-[56px]">
+          <span id="minutes" class="text-2xl sm:text-3xl font-bold text-[#A68A64]">00</span>
+          <span class="text-xs text-[#7C7168] mt-1">دقيقة</span>
+        </div>
+        <div class="flex flex-col items-center min-w-[56px]">
+          <span id="seconds" class="text-2xl sm:text-3xl font-bold text-[#A68A64]">00</span>
+          <span class="text-xs text-[#7C7168] mt-1">ثانية</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-12 space-y-12">
+
+    <!-- Form Section -->
+    <section class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl font-bold text-[#2F2A26] mb-2">اكتب تهنئتك للعروسين</h2>
+        <p class="text-sm text-[#7C7168]">اترك دعوة طيبة أو ذكرى جميلة لتبقى خالدة معنا للأبد</p>
+      </div>
+
+      <form id="wishForm" class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="senderName" class="block text-sm font-semibold text-[#5A5048] mb-1.5">الاسم</label>
+            <input type="text" id="senderName" required placeholder="مثال: أحمد علي"
+              class="w-full px-4 py-3 rounded-xl border border-[#DFD6CA] bg-white focus:outline-none focus:ring-2 focus:ring-[#C5A880]/50 focus:border-[#C5A880] transition" />
+          </div>
+          <div>
+            <label for="relation" class="block text-sm font-semibold text-[#5A5048] mb-1.5">العلاقة بالعروسين</label>
+            <select id="relation" required
+              class="w-full px-4 py-3 rounded-xl border border-[#DFD6CA] bg-white focus:outline-none focus:ring-2 focus:ring-[#C5A880]/50 focus:border-[#C5A880] transition">
+              <option value="عائلة العريس">عائلة العريس</option>
+              <option value="عائلة العروسة">عائلة العروسة</option>
+              <option value="أصدقاء">أصدقاء</option>
+              <option value="زملاء عمل">زملاء عمل</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-[#5A5048] mb-1.5">اختر رمزاً لبطاقتك</label>
+          <div id="emojiPicker" class="flex flex-wrap gap-2">
+            <button type="button" data-emoji="🤍" class="emoji-btn px-3 py-1.5 rounded-full border border-[#C5A880] bg-[#F4EFEA] text-lg transition">🤍</button>
+            <button type="button" data-emoji="💍" class="emoji-btn px-3 py-1.5 rounded-full border border-[#E5DDD3] bg-white text-lg transition">💍</button>
+            <button type="button" data-emoji="✨" class="emoji-btn px-3 py-1.5 rounded-full border border-[#E5DDD3] bg-white text-lg transition">✨</button>
+            <button type="button" data-emoji="🌹" class="emoji-btn px-3 py-1.5 rounded-full border border-[#E5DDD3] bg-white text-lg transition">🌹</button>
+            <button type="button" data-emoji="🎉" class="emoji-btn px-3 py-1.5 rounded-full border border-[#E5DDD3] bg-white text-lg transition">🎉</button>
+            <button type="button" data-emoji="🕊️" class="emoji-btn px-3 py-1.5 rounded-full border border-[#E5DDD3] bg-white text-lg transition">🕊️</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-semibold text-[#5A5048] mb-1.5">رسالتك</label>
+          <textarea id="message" rows="4" required placeholder="اكتب تهنئتك أو دعوتك الصادقة هنا..."
+            class="w-full px-4 py-3 rounded-xl border border-[#DFD6CA] bg-white focus:outline-none focus:ring-2 focus:ring-[#C5A880]/50 focus:border-[#C5A880] transition resize-none"></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn"
+          class="w-full gold-gradient text-white font-bold py-3.5 rounded-xl shadow-md hover:opacity-95 transition active:scale-[0.99] cursor-pointer">
+          إرسال التهنئة 🤍
+        </button>
+      </form>
+    </section>
+
+    <!-- Wishes Wall Section -->
+    <section class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <h2 class="text-2xl font-bold text-[#2F2A26] flex items-center gap-2">
+          حائط التهاني
+          <span id="wishesCount" class="text-sm font-normal bg-[#EAE3D9] text-[#5A5048] px-3 py-0.5 rounded-full">0</span>
+        </h2>
+
+        <!-- Filter & Search -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="text" id="searchInput" placeholder="ابحث عن اسم أو كلمة..."
+            class="px-3.5 py-2 text-sm rounded-xl border border-[#DFD6CA] bg-white focus:outline-none focus:border-[#C5A880]" />
+          <select id="filterRelation"
+            class="px-3 py-2 text-sm rounded-xl border border-[#DFD6CA] bg-white focus:outline-none focus:border-[#C5A880]">
+            <option value="الكل">الكل</option>
+            <option value="عائلة العريس">عائلة العريس</option>
+            <option value="عائلة العروسة">عائلة العروسة</option>
+            <option value="أصدقاء">أصدقاء</option>
+            <option value="زملاء عمل">زملاء عمل</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="text-center py-12 text-[#8C7A6B]">
+        جاري تحميل التهاني...
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 px-4 bg-white/60 rounded-3xl border border-dashed border-[#DFD6CA]">
+        <div class="text-4xl mb-3">💌</div>
+        <h3 class="text-lg font-bold text-[#4A423C] mb-1">لا توجد تهانٍ بعد</h3>
+        <p class="text-sm text-[#7C7168]">كن أول من يشارك العروسين فرحتهما ويكتب لهما دعوة جميلة!</p>
+      </div>
+
+      <!-- Wishes Grid -->
+      <div id="wishesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#2F2A26] text-white px-6 py-3 rounded-full shadow-lg text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 z-50">
+    تم إرسال تهنئتك بنجاح! شكراً لك 🤍
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center py-8 text-sm text-[#8C7A6B] border-t border-[#E5DDD3] bg-[#F4EFEA]">
+    سجل تهاني زفاف محمد &amp; فاطمة • ٢٧ يناير ٢٠٢٧
+  </footer>
+
+  <!-- Firebase Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      doc,
+      updateDoc,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCUvTSOPKMAeIlqGMOeaxI2M8SIVfz27nU",
+      authDomain: "mohamed-fatma-wedding.firebaseapp.com",
+      projectId: "mohamed-fatma-wedding",
+      storageBucket: "mohamed-fatma-wedding.firebasestorage.app",
+      messagingSenderId: "399103968435",
+      appId: "1:399103968435:web:f9c5340f93271e39f05cc6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const wishesCol = collection(db, "wishes");
+
+    // Countdown Timer
+    const weddingDate = new Date("2027-01-27T00:00:00").getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Emoji Picker
+    let selectedEmoji = "🤍";
+    const emojiButtons = document.querySelectorAll(".emoji-btn");
+    emojiButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedEmoji = btn.dataset.emoji;
+        emojiButtons.forEach(b => {
+          b.classList.remove("border-[#C5A880]", "bg-[#F4EFEA]");
+          b.classList.add("border-[#E5DDD3]", "bg-white");
+        });
+        btn.classList.add("border-[#C5A880]", "bg-[#F4EFEA]");
+        btn.classList.remove("border-[#E5DDD3]", "bg-white");
+      });
+    });
+
+    // Toast
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0", "pointer-events-none");
+      }, 3500);
+    }
+
+    // Submit Wish
+    const wishForm = document.getElementById("wishForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    wishForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const relation = document.getElementById("relation").value;
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !message) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+
+      try {
+        await addDoc(wishesCol, {
+          name,
+          relation,
+          message,
+          emoji: selectedEmoji,
+          likes: 0,
+          createdAt: serverTimestamp()
+        });
+
+        wishForm.reset();
+        showToast("تم إرسال تهنئتك بنجاح! شكراً لك 🤍");
+
+        if (window.confetti) {
+          confetti({
+            particleCount: 60,
+            spread: 65,
+            origin: { y: 0.7 },
+            colors: ["#C5A880", "#E5DDD3", "#A68A64", "#FFFFFF"]
+          });
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("حدث خطأ أثناء الإرسال، تأكد من إعدادات Firestore Rules");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال التهنئة 🤍";
+      }
+    });
+
+    // Listen to Wishes in Real-Time
+    let allWishes = [];
+    const wishesGrid = document.getElementById("wishesGrid");
+    const emptyState = document.getElementById("emptyState");
+    const loadingState = document.getElementById("loadingState");
+    const wishesCount = document.getElementById("wishesCount");
+    const searchInput = document.getElementById("searchInput");
+    const filterRelation = document.getElementById("filterRelation");
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderWishes() {
+      const search = searchInput.value.trim().toLowerCase();
+      const rel = filterRelation.value;
+
+      const filtered = allWishes.filter(w => {
+        const matchRel = rel === "الكل" || w.relation === rel;
+        const matchSearch =
+          !search ||
+          (w.name && w.name.toLowerCase().includes(search)) ||
+          (w.message && w.message.toLowerCase().includes(search));
+        return matchRel && matchSearch;
+      });
+
+      wishesCount.textContent = allWishes.length;
+      wishesGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      } else {
+        emptyState.classList.add("hidden");
+      }
+
+      filtered.forEach(wish => {
+        const likedKey = `liked_${wish.id}`;
+        const isLiked = localStorage.getItem(likedKey) === "true";
+
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl p-6 border border-[#EAE3D9] shadow-sm flex flex-col justify-between fade-in";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-lg text-[#2F2A26]">${escapeHtml(wish.name)}</h3>
+                <span class="inline-block text-xs px-2.5 py-0.5 rounded-full bg-[#F4EFEA] text-[#7C7168] mt-1">${escapeHtml(wish.relation)}</span>
+              </div>
+              <span class="text-2xl">${escapeHtml(wish.emoji || "🤍")}</span>
+            </div>
+            <p class="text-[#4A423C] leading-relaxed whitespace-pre-line text-sm sm:text-base">${escapeHtml(wish.message)}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#F2ECE4] flex items-center justify-between">
+            <button data-id="${wish.id}" class="like-btn flex items-center gap-1.5 text-sm font-semibold px-3 py-1.5 rounded-full transition cursor-pointer ${isLiked ? 'bg-[#FBEAEA] text-[#C85A53]' : 'bg-[#FAF8F5] text-[#7C7168] hover:bg-[#F2ECE4]'}">
+              <span>${isLiked ? '❤️' : '🤍'}</span>
+              <span>${wish.likes || 0}</span>
+            </button>
+          </div>
+        `;
+        wishesGrid.appendChild(card);
+      });
+
+      document.querySelectorAll(".like-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.id;
+          const likedKey = `liked_${id}`;
+          if (localStorage.getItem(likedKey) === "true") return;
+
+          localStorage.setItem(likedKey, "true");
+          try {
+            const wishRef = doc(db, "wishes", id);
+            await updateDoc(wishRef, { likes: increment(1) });
+          } catch (e) {
+            console.error(e);
+          }
+        });
+      });
+    }
+
+    searchInput.addEventListener("input", renderWishes);
+    filterRelation.addEventListener("change", renderWishes);
+
+    const q = query(wishesCol, orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      loadingState.classList.add("hidden");
+      allWishes = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderWishes();
+    }, (error) => {
+      loadingState.textContent = "تعذر تحميل التهاني. تأكد من تفعيل Firestore Database واختيار وضع Test mode.";
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
